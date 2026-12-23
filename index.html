@@ -85,7 +85,7 @@ footer{margin-top:clamp(56px,9vw,96px);padding-block:22px 40px}footer .firma{bor
 <section class="fig" id="resumen"><p class="ante">En resumen</p><h2>Lo principal en cinco puntos</h2><ol class="res"></ol>
 <p class="nota"><b>Con qué cautela leerlo.</b> No se sabe cuánta gente afilia cada sindicato en cada municipio, así que aquí se mide cercanía, no servicio prestado. Cómo se ha calculado todo está en <a href="#metodo">Metodología</a>.</p></section>
 
-<section class="fig" id="empleo"><div class="top"><div><p class="ante">1 // Relación con el empleo</p><h2>Donde trabajan más de 50.000 personas, casi siempre hay sede</h2><p class="sub">% de municipios con alguna sede, según las personas afiliadas a la Seguridad Social que trabajan allí</p></div></div><div class="caja"><div class="g"></div></div>
+<section class="fig" id="empleo"><div class="top"><div><p class="ante">1 // Relación con el empleo</p><h2>Donde trabajan más de 50.000 personas, casi siempre hay sede</h2><p class="sub">% de municipios con alguna sede, según las personas afiliadas a la Seguridad Social que trabajan allí</p></div></div><div class="vista" id="pe" role="group" aria-label="Sindicato" style="margin-bottom:20px"></div><div class="caja"><div class="g"></div></div>
 <p class="nota">La excepción entre los grandes es Sant Cugat del Vallès. Entre los de menos de 2.000 solo tienen sede Morella y Vilafranca del Cid, las dos de CCOO.</p>
 <p class="fuente">Fuente: webs de CCOO, UGT y CGT (22-23/12/2026); Seguridad Social, nov. 2026</p></section>
 
@@ -181,9 +181,15 @@ $('.res').innerHTML=[
 [`Donde más se notaría una sede nueva es en ${mx.A}, con ${mx.sindicato}`,`El tiempo medio en coche de la provincia bajaría de ${f(mx.media_antes,1)} a ${f(mx.media_despues,1)} minutos. Es un cálculo solo por distancia, no una recomendación.`,'proxima']
 ].map(([a,b,c])=>`<li><h3>${a}</h3><p>${b} <a href="#${c}">Ver gráfico</a></p></li>`).join('')}
 // Empleo
-{const B=[[0,2e3,'Menos de 2.000'],[2e3,5e3,'2.000 a 5.000'],[5e3,1e4,'5.000 a 10.000'],[1e4,2e4,'10.000 a 20.000'],[2e4,5e4,'20.000 a 50.000'],[5e4,1e9,'Más de 50.000']].map(([a,b,n])=>{const q=M.filter(m=>m[2]>=a&&m[2]<b),c=q.filter(sede).length;return[n,q.length,c,c/q.length*100]});
-$('#empleo .g').innerHTML=B.map(([n,t,c,v],i)=>barra(`${n}<small>${c} de ${f(t)} mun.</small>`,v<1&&v?'0,2\u00a0%':pc(v),v,100,i==5)).join('');
-tabla('#empleo',['Afiliados que trabajan','Municipios','Con sede','%'],B.map(([n,t,c,v])=>[n,f(t),c,pc(v,1)]))}
+{const TR=[[0,2e3,'Menos de 2.000'],[2e3,5e3,'2.000 a 5.000'],[5e3,1e4,'5.000 a 10.000'],[1e4,2e4,'10.000 a 20.000'],[2e4,5e4,'20.000 a 50.000'],[5e4,1e9,'Más de 50.000']],NU=['Todos','CCOO','UGT','CGT'],CAB=['Afiliados que trabajan','Municipios','Con sede','%'],bs=$('#pe'),nt=$('#empleo .nota'),n0=nt.innerHTML,h0=$('#empleo h2').textContent,tb=tabla('#empleo',CAB,[]);
+const ve=k=>{const ti=m=>k?m[7+k]>0:sede(m),B=TR.map(([a,b,n])=>{const q=M.filter(m=>m[2]>=a&&m[2]<b),c=q.filter(ti).length;return[n,q.length,c,c/q.length*100]}),g=B[5],lis=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a[a.length-1]:a[0],
+sin=M.filter(m=>m[2]>=2e4&&!ti(m)).sort((a,b)=>b[2]-a[2]).slice(0,5),peq=M.filter(ti).sort((a,b)=>a[2]-b[2])[0];
+$('#empleo .g').innerHTML=B.map(([n,t,c,v],i)=>barra(`${n}<small>${c} de ${f(t)} mun.</small>`,v&&v<1?pc(v,1):pc(v),v,100,i==5)).join('');
+$('#empleo h2').textContent=k?`${NU[k]} tiene sede en ${g[2]} de los ${g[1]} municipios donde trabajan más de 50.000 personas`:h0;
+$('#empleo .sub').textContent=`% de municipios con ${k?'sede de '+NU[k]:'alguna sede'}, según las personas afiliadas a la Seguridad Social que trabajan allí`;
+nt.innerHTML=k?`Los municipios con más empleo y sin sede de ${NU[k]} son ${lis(sin.map(m=>`${m[0]} (${f(m[2])})`))}. El más pequeño donde sí tiene es ${peq[0]}, con ${f(peq[2])}.`:n0;
+llena(tb,CAB,B.map(([n,t,c,v])=>[n,f(t),c,pc(v,1)]));[...bs.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==k))};
+bs.innerHTML=NU.map(n=>`<button type="button">${n}</button>`).join('');[...bs.children].forEach((b,i)=>b.onclick=()=>ve(i));ve(0)}
 // Afiliación
 {const n=['Sin controles','Con tamaño, renta, asalariados y provincia','Y con tiempo a la capital','Y más peso a donde hay más ocupados'],nc=['Sin controles','+ tamaño y renta','+ capital','+ peso por ocupados'],R=['PV','CAT'].map(t=>D.rel.filter(r=>r.territorio==t)),s=$('#cuota svg');
 const draw=()=>{const W=s.clientWidth;if(!W)return;const ch=W<640,l=ch?8:330,fh=ch?74:62,H=fh*4+66,X=v=>l+(v+1.2)*(W-l-14)/1.8;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
