@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sedes sindicales y empleo</title>
-<meta name="description" content="Dónde están las sedes de CCOO, UGT y CGT en el País Valencià y Catalunya, y a cuánta gente que trabaja le quedan cerca.">
+<meta name="description" content="Mapa de las 168 sedes de CCOO, UGT y CGT en el País Valencià y Catalunya: a cuánta gente le quedan cerca, cuánto se tarda sin coche y dónde abrir la próxima.">
+<link rel="canonical" href="https://poloigithub.github.io/sedes-sindicatos/">
+<meta property="og:type" content="article"><meta property="og:locale" content="es_ES"><meta property="og:url" content="https://poloigithub.github.io/sedes-sindicatos/">
+<meta property="og:title" content="Las sedes sindicales están donde hay más gente y más empleo"><meta property="og:description" content="Mapa de las 168 sedes de CCOO, UGT y CGT en el País Valencià y Catalunya: a cuánta gente le quedan cerca, cuánto se tarda sin coche y dónde abrir la próxima.">
+<meta property="og:image" content="https://poloigithub.github.io/sedes-sindicatos/miniatura.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260"><meta property="og:image:alt" content="Las sedes sindicales están donde hay más gente y más empleo. Análisis de @poloi">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@polo__i"><meta name="twitter:creator" content="@polo__i">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F5F3ED,#131217);--ink:light-dark(#18181B,#F4F4F5);--ink2:light-dark(#52504B,#B4B4BD);--soft:light-dark(#66645F,#8E8E99);--line:light-dark(#DEDAD0,#2E2D3A);--ctx:light-dark(#BAB6AC,#5A5A66);--brand:light-dark(#6E56CF,#A78BFA);
@@ -94,9 +99,10 @@ footer{margin-top:clamp(56px,9vw,96px);padding-block:22px 40px}footer .firma{bor
 <label for="busca">Busca tu municipio</label><input id="busca" list="lista" autocomplete="off" placeholder="Por ejemplo, Ayora"><datalist id="lista"></datalist>
 <div class="ficha" aria-live="polite"></div>
 <div class="ley"><span><i class="k0"></i>Hasta 15 min</span><span><i class="k1"></i>15 a 30</span><span><i class="k2"></i>30 a 45</span><span><i style="background:var(--m3)"></i>Más de 45</span><span><i style="background:var(--brand);border-radius:50%"></i>Sede</span></div></div></div></div>
+<p class="nota"><b>Los minutos son solo de ida.</b> Para ir a la sede también hay que volver: estar a 30 minutos supone una hora de viaje, más lo que dure la gestión.</p>
 <p class="fuente">Fuente: webs de CCOO, UGT y CGT (22-23/12/2026); tiempos OSRM/OpenStreetMap, sin tráfico; contornos INE</p></section>
 
-<section class="fig" id="cobertura"><div class="top"><div><p class="ante">4 // A cuánta gente le quedan cerca</p><h2></h2><p class="sub">Personas ocupadas según los minutos en coche hasta la sede más cercana de cada sindicato, en %</p></div></div><div class="caja"><div class="g"></div></div>
+<section class="fig" id="cobertura"><div class="top"><div><p class="ante">4 // A cuánta gente le quedan cerca</p><h2></h2><p class="sub">Personas ocupadas según los minutos en coche hasta la sede más cercana de cada sindicato, solo la ida, en %</p></div></div><div class="caja"><div class="g"></div></div>
 <p class="fuente">Fuente: webs de CCOO, UGT y CGT (22-23/12/2026); INE, Censo a 1/1/2024; OSRM/OpenStreetMap</p></section>
 
 <section class="fig" id="carga"><div class="top"><div><p class="ante">4 // A cuánta gente le quedan cerca</p><h2></h2><p class="sub">Personas ocupadas que viven en el territorio por cada sede, en miles</p></div></div><div class="caja"><div class="g"></div></div>
@@ -112,7 +118,7 @@ footer{margin-top:clamp(56px,9vw,96px);padding-block:22px 40px}footer .firma{bor
 <p class="fuente">Personas ocupadas que viven en un municipio sin sede y pueden llegar en tren o autobús. La mitad tarda menos y la otra mitad, más. Coche sin tráfico ni aparcamiento. Fuente: los mismos horarios del gráfico anterior; OSRM/OpenStreetMap; INE, Censo a 1/1/2024</p></section>
 
 <section class="fig" id="sectores"><div class="top"><div><p class="ante">6 // Sectores</p><h2></h2><p class="sub">% de afiliados a la Seguridad Social que trabajan en un municipio con alguna sede, por sector</p></div></div><div class="caja"><div class="g"></div></div>
-<p class="nota">No es que los sindicatos eviten la industria: entre municipios del mismo tamaño, no se ve que tener más industria cambie la probabilidad de que haya sede. Ocurre porque muchas fábricas están en municipios medianos, y la sanidad y la educación se concentran en las ciudades. Y casi todas tienen una sede cerca: solo el 1,4&nbsp;% del empleo industrial está a más de 30 minutos. En el campo es el 6,9&nbsp;%.</p>
+<p class="nota">No es que los sindicatos eviten la industria: entre municipios del mismo tamaño, no se ve que tener más industria cambie la probabilidad de que haya sede. Ocurre porque muchas fábricas están en municipios medianos, y la sanidad y la educación se concentran en las ciudades. Y casi todas tienen una sede cerca: solo el 1,4&nbsp;% del empleo industrial está a más de 30 minutos. En el campo es el 6,9&nbsp;%.<br><br><b>Hay que leerlo con cuidado.</b> Este gráfico mira dónde se trabaja, pero la gente se suele sindicar donde vive. Que una fábrica esté en un municipio sin sede no significa que su plantilla no tenga una cerca de casa.</p>
 <p class="fuente">Fuente: Seguridad Social, nov. 2026 (los valores menores de 5 se cuentan como 2); webs de CCOO, UGT y CGT (22-23/12/2026)</p></section>
 
 <section class="fig" id="sin"><div class="top"><div><p class="ante">7 // Mucho empleo y ninguna sede</p><h2>Sant Cugat es el mayor centro de trabajo sin sede</h2><p class="sub">Municipios sin sede de ninguno de los tres, por afiliados a la Seguridad Social</p></div></div><div class="caja"><div class="g"></div></div>
@@ -138,6 +144,7 @@ footer{margin-top:clamp(56px,9vw,96px);padding-block:22px 40px}footer .firma{bor
 <h3 class="gr mt">Lo que estos datos no dicen</h3><ul class="met"><li><b>No hay afiliación por sindicato y municipio.</b> La cuota del IRPF los suma a todos y deja fuera a quien no declara o no la deduce.</li>
 <li><b>Relación no es causa.</b> Los sindicatos abren donde ya hay empleo y afiliación.</li>
 <li><b>El empleo se cuenta donde cotiza la empresa,</b> que a veces no es donde se trabaja.</li>
+<li><b>Los recorridos son solo de ida,</b> salvo en la gestión de 30 minutos, que incluye también la vuelta.</li>
 <li><b>Los tiempos en coche son sin tráfico,</b> desde el núcleo principal. No miden las distancias dentro de una ciudad.</li>
 <li><b>Faltan los autobuses del área de València (MetroBus),</b> que no publica horarios abiertos. Vilamarxant, Montserrat o Turís salen sin servicio por eso.</li>
 <li><b>No se sabe cuántas horas abre cada sede.</b> Una que abre una hora a la semana cuenta igual que otra que abre a diario.</li>
@@ -219,7 +226,7 @@ tabla('#tren',['Red',...N,'Personas que no llegan'],G.flat().map(r=>[nm(r)+', '+
 $('#cuesta h2').textContent=`Sin coche, una gestión de media hora lleva ${hm(a.gestion)}: ${ve>=1.9&&ve<=2.1?'el doble':f(ve,1)+' veces lo'} que en coche`;
 $('#cuesta .cifras').innerHTML=[[`${f(a.coche)} → ${f(a.ida)} min`,'dura el trayecto de ida al pasar del coche al tren o autobús, andando incluido'],[pc(a.pct_menos_1_hora),'tiene menos de un viaje por hora entre las 7 y las 20 h'],[pc(a.pct_gestion_mas_3h),'necesita más de 3 horas para una gestión de 30 minutos']].map(([x,y])=>`<li><b>${x}</b>${y}</li>`).join('');
 $('#cuesta .g').innerHTML=`<div class="ley"><span><i style="background:var(--ctx)"></i>${N[0]}</span><span><i style="background:var(--d1)"></i>${N[1]}</span></div>`+G.map((g,t)=>`<h3 class="gr">${TE[t]}</h3>`+g.map(r=>`<div class="par"><span>${nm(r)}</span><div>${[[r.coche_gestion,'ctx'],[r.gestion,'d1']].map(([v,c])=>`<div><i style="width:${v/mx*100}%;background:var(--${c})"></i><b>${hm(v)}</b></div>`).join('')}</div></div>`).join('')).join('');
-const p=TV('CGT','PV');$('#ncuesta').innerHTML=`<b>Poder llegar no es tenerlo fácil.</b> Lo peor vuelve a ser CGT en el País Valencià: la mitad de quienes pueden ir sin coche necesita más de ${hm(p.gestion)}, y el ${pc(p.pct_gestion_mas_3h)}, más de 3 horas. Y eso eligiendo bien la hora: perder un autobús o que la sede abra solo un rato lo empeora.<br><br>Aquí no están ni quienes tienen sede en su municipio ni quienes no pueden llegar. En el área de València la realidad puede ser algo mejor, porque faltan los autobuses de MetroBus.`;
+const p=TV('CGT','PV');$('#ncuesta').innerHTML=`<b>Poder llegar no es tenerlo fácil.</b> Lo peor vuelve a ser CGT en el País Valencià: la mitad de quienes pueden ir sin coche necesita más de ${hm(p.gestion)}, y el ${pc(p.pct_gestion_mas_3h)}, más de 3 horas. Y eso eligiendo bien la hora: perder un autobús o que la sede abra solo un rato lo empeora.<br><br>La vuelta también cuenta: el trayecto de arriba es solo de ida, pero la gestión incluye los dos viajes y la espera.<br><br>Aquí no están ni quienes tienen sede en su municipio ni quienes no pueden llegar. En el área de València la realidad puede ser algo mejor, porque faltan los autobuses de MetroBus.`;
 tabla('#cuesta',['Red','Ida en coche','Ida sin coche','Viajes al día','Gestión en coche','Gestión sin coche','Más de 3 h'],G.flat().map(r=>[nm(r)+', '+TE[r.territorio=='PV'?0:1],hm(r.coche),hm(r.ida),f(r.viajes),hm(r.coche_gestion),hm(r.gestion),pc(r.pct_gestion_mas_3h)]))}
 // Sectores
 {const d=D.sec.map(([n,a,c])=>[n,a,c/a*100]).sort((a,b)=>a[2]-b[2]),ind=d.find(x=>x[0].startsWith('Industria'));

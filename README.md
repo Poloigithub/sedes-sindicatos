@@ -46,6 +46,8 @@ La explicación completa está en el apartado [Metodología](https://poloigithub
 ## Límites
 
 - No hay datos de afiliación por sindicato y municipio. La cuota del IRPF los suma a todos.
+- Los minutos son solo de ida. La vuelta también cuenta: solo la gestión de media hora incluye los dos viajes.
+- Los datos de empleo y de sectores miran dónde se trabaja, pero la gente se suele sindicar donde vive.
 - Se mide cercanía, no servicio prestado. No se sabe cuántas horas abre cada sede.
 - Faltan los autobuses del área de València (MetroBus), porque no se han encontrado horarios abiertos.
 - 49 de las 168 sedes están situadas en el centro del municipio, no en su dirección exacta.
